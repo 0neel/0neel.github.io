@@ -1,0 +1,148 @@
+/* Палитра взята с фотографии: зелёный отблеск в очках и тёмная оправа. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #0b1712);
+  --ink: light-dark(#08241a, #e6f4ec);
+  --muted: light-dark(#4d655b, #9ab5a8);
+  --line: light-dark(#d5e2db, #24392f);
+  --field: light-dark(#35d489, #07553a);
+  --link: light-dark(#00704a, #4fe0a0);
+  --code: light-dark(#f0f6f3, #12231b);
+  --photo: clamp(280px, 40vw, 480px);
+  --gap: clamp(28px, 5vw, 72px);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.6 Onest, system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+a { color: var(--link); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+img { max-width: 100%; }
+h1, h2, h3 { line-height: 1.15; text-wrap: balance; }
+
+/* Главная: первая колонка у обеих секций одной ширины. */
+.hero, .works {
+  display: grid;
+  grid-template-columns: var(--photo) minmax(0, 1fr);
+  column-gap: var(--gap);
+  padding-right: var(--gap);
+}
+
+.hero {
+  grid-template-rows: 1fr auto auto auto 1fr;
+  background: var(--field);
+}
+.hero > * { grid-column: 2; margin: 0; }
+.hero h1 {
+  grid-row: 2;
+  font-size: clamp(44px, 7vw, 92px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.035em;
+}
+.hero p { grid-row: 3; margin-top: 20px; font-size: clamp(18px, 2vw, 23px); line-height: 1.35; text-wrap: balance; }
+.hero p strong { font-weight: 500; }
+.hero p:has(img) { grid-area: 1 / 1 / -1 / 2; margin: 0; }
+.hero img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+/* Ссылки говорят сами за себя, заголовок оставлен для скринридеров. */
+.hero h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.hero ul {
+  grid-row: 4;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 36px;
+  padding: 0;
+  list-style: none;
+}
+.hero li a {
+  display: block;
+  padding: 11px 22px;
+  border-radius: 99px;
+  background: light-dark(#08241a, #e6f4ec);
+  color: light-dark(#ffffff, #08241a);
+  font-weight: 500;
+  text-decoration: none;
+}
+.hero li a:hover { background: light-dark(#0f4a35, #ffffff); }
+.hero li a:focus-visible { outline-color: var(--ink); border-radius: 99px; }
+
+.works { padding-block: clamp(36px, 5vw, 72px); }
+.works h2 {
+  margin: 0;
+  padding: 18px 0 0 var(--gap);
+  font-size: clamp(24px, 2.4vw, 32px);
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+.works ul { max-width: 860px; margin: 0; padding: 0; list-style: none; }
+.works li + li { border-top: 1px solid var(--line); }
+.works a {
+  display: block;
+  padding: 20px 0;
+  color: inherit;
+  font-size: clamp(18px, 1.7vw, 22px);
+  font-weight: 500;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.works a:hover { color: var(--link); }
+/* Площадка определяется по адресу ссылки, в вики её указывать не нужно. */
+.works a::after { display: block; margin-top: 4px; color: var(--muted); font-size: 15px; font-weight: 400; }
+.works a[href*="youtube.com"]::after, .works a[href*="youtu.be"]::after { content: "YouTube"; }
+.works a[href*="habr.com"]::after { content: "Хабр"; }
+.works a[href^="wiki/"]::after, .works a[href^="/wiki/"]::after { content: "На этом сайте"; }
+
+@media (max-width: 700px) {
+  .hero, .works { display: block; padding-inline: 20px; }
+  .hero { display: flex; flex-direction: column; padding-bottom: 36px; }
+  .hero p:has(img) { order: -1; margin: 0 -20px 28px; }
+  .hero img { aspect-ratio: 5 / 4; object-position: 50% 40%; }
+  .hero p { margin-top: 14px; }
+  .hero ul { gap: 8px; margin-top: 26px; }
+  .hero li a { padding-inline: 17px; }
+  .works h2 { padding: 0 0 8px; }
+}
+
+/* Статьи */
+.bar { background: var(--field); }
+.bar a {
+  display: block;
+  max-width: 800px;
+  margin: auto;
+  padding: 16px 20px;
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+.bar a:hover { text-decoration: underline; }
+.article { max-width: 800px; margin: auto; padding: clamp(32px, 6vw, 64px) 20px 96px; overflow-wrap: break-word; }
+.article h1 { margin: 0 0 32px; font-size: clamp(32px, 5vw, 48px); font-weight: 800; line-height: 1.08; letter-spacing: -.03em; }
+.article h2 { margin: 56px 0 16px; font-size: 28px; letter-spacing: -.02em; }
+.article ul, .article ol { padding-left: 1.3em; }
+.article li { margin-block: 8px; }
+.article li::marker { color: var(--link); }
+.article blockquote { margin: 24px 0; padding: 16px 20px; border-radius: 12px; background: var(--code); }
+.article blockquote p { margin: 0; }
+.article summary { cursor: pointer; color: var(--link); font-weight: 500; }
+.article table { display: block; overflow-x: auto; border-collapse: collapse; }
+.article th, .article td { padding: 8px 12px; border: 1px solid var(--line); text-align: left; }
+
+code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+code { padding: .15em .35em; border-radius: 5px; background: var(--code); font-size: .87em; }
+pre { overflow-x: auto; padding: 18px 20px; border-radius: 12px; background: var(--code); font-size: 14px; line-height: 1.55; }
+pre code { padding: 0; background: none; font-size: inherit; }
+
+/* Подсветка кода (Rouge) */
+.highlight :is(.c, .c1, .cm) { color: var(--muted); }
+.highlight :is(.k, .kd, .kn, .kt, .o) { color: light-dark(#8a3b00, #ffb27a); }
+.highlight :is(.s, .s1, .s2, .se, .si) { color: var(--link); }
+.highlight :is(.n, .na, .nc, .nf) { color: inherit; }
