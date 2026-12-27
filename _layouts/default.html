@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: site.lang | default: 'ru' }}">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% seo %}
+    <meta name="theme-color" content="#35d489" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#07553a" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/svg+xml" href="{{ '/assets/favicon.svg' | relative_url }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400..800&display=swap">
+    <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.github.build_revision }}">
+  </head>
+  <body>
+    {% if page.url == "/" %}
+    <main class="home">
+      {{ content }}
+    </main>
+    {% else %}
+    <header class="bar"><a href="{{ '/' | relative_url }}">{{ site.title }}</a></header>
+    <main class="article">
+      {{ content }}
+    </main>
+    {% endif %}
+  </body>
+</html>
